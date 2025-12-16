@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block title %}Login{% endblock %}
+{% block body %}
+<style>
+.auth-wrapper{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 15px 80px;
+}
+
+.auth-card{
+    width: 420px;
+    background: #fff;
+    padding: 35px;
+    margin: 100px;
+    border-radius: 18px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.auth-title{
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    color: #ff7a00;
+    margin-bottom: 25px;
+}
+
+.auth-card label{
+    font-weight: 500;
+    margin-top: 10px;
+    display: block;
+}
+
+.auth-card input{
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    margin-top: 5px;
+}
+
+.auth-btn{
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background: #ffb703;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.auth-text{
+    text-align: center;
+    margin-top: 15px;
+}
+
+</style>
+<div class="auth-wrapper">
+    <div class="auth-card">
+
+        <h2 class="auth-title">Welcome Back 👋</h2>
+
+        <form action="/login/" method="post">
+            {% csrf_token %}
+
+            <label>User Name</label>
+            <input type="text" name="uname">
+
+            <label>Password</label>
+            <input type="password" name="pass1">
+
+            <button type="submit" class="auth-btn">Login</button>
+
+            <p class="auth-text">
+                Don’t have an account? <a href="/register/">Register</a>
+            </p>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
